@@ -1,6 +1,7 @@
 .env
 .venv-ci/
 .jenkins-agent/
+LibrarySystem/Server/ci-publish/
 integration-results.xml
 test-environment.log
 **/TestResults/

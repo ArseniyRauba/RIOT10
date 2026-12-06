@@ -1,15 +1,27 @@
 services:
   server:
     image: library-server:ci-test
+    build:
+      target: prebuilt
     ports: !override
       - "127.0.0.1:15000:5000"
   node1:
     image: library-server:ci-test
+    build:
+      target: prebuilt
   node2:
     image: library-server:ci-test
+    build:
+      target: prebuilt
   node3:
     image: library-server:ci-test
+    build:
+      target: prebuilt
   node4:
     image: library-server:ci-test
+    build:
+      target: prebuilt
   node5:
     image: library-server:ci-test
+    build:
+      target: prebuilt

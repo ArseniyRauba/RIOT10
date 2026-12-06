@@ -20,7 +20,7 @@ Continuous Integration автоматически собирает и прове
 
 ### Реализация в проекте
 
-Контроллер Jenkins запускается в Docker, агент работает на Windows с меткой `windows`. Pipeline выполняет Checkout, Restore, Build, Test, Package и Deploy. Нагрузочный и интеграционный тесты работают на отдельном Compose-стенде с портом 15000. Docker-образ получает тег `BUILD_NUMBER`, а Kubernetes обновляет контейнер `server` в Deployment `library-server`.
+Контроллер Jenkins запускается в Docker, агент работает на Windows с меткой `windows`. Pipeline выполняет Checkout, Restore, Build, Test, Package и Deploy. На этапе Build установленный .NET SDK публикует сервер в `ci-publish`. Dockerfile упаковывает его через этап `prebuilt` для тестов и итогового образа. Нагрузочный и интеграционный тесты работают на отдельном Compose-стенде с портом 15000. Docker-образ получает тег `BUILD_NUMBER`, а Kubernetes обновляет контейнер `server` в Deployment `library-server`.
 
 ### Эксперименты и защита
 
@@ -67,7 +67,7 @@ kubectl port-forward service/library-server 5000:5000
 
 ## Интеграционные тесты
 
-Этап Test запускает xUnit, pytest и `load_lab8.py`. В Jenkins сохраняются TRX, JUnit XML и журналы тестового стенда. Для ручного запуска из корня проекта создайте окружение командами `python -m venv .venv-ci` и `.venv-ci\Scripts\python.exe -m pip install pytest`, задайте `MSSQL_SA_PASSWORD` и `BUILD_NUMBER`, затем выполните `powershell -File ci/run-tests.ps1`.
+Этап Test запускает xUnit, pytest и `load_lab8.py`. В Jenkins сохраняются TRX, JUnit XML и журналы тестового стенда. Для ручного запуска из корня проекта создайте окружение командами `python -m venv .venv-ci` и `.venv-ci\Scripts\python.exe -m pip install pytest`. Выполните `dotnet publish LibrarySystem/Server/Server.csproj -c Release -o LibrarySystem/Server/ci-publish`, задайте `BUILD_NUMBER`, затем выполните `powershell -File ci/run-tests.ps1`.
 
 При отдельной проверке прошли 18 xUnit-тестов и 17 интеграционных тестов. Нагрузочная проверка завершилась без ошибок поиска, с одной успешной выдачей из десяти. Для сетевых тестов использовался ранее созданный образ `library-server:lab8`.
 

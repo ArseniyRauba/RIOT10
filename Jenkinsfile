@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') { steps { checkout scm } }
         stage('Restore') { steps { bat 'dotnet restore LibrarySystem/Server/Server.csproj'; bat 'dotnet restore LibrarySystem/Client/Client.csproj'; bat 'dotnet restore LibrarySystem/tests/PubSub.Tests/PubSub.Tests.csproj' } }
-        stage('Build') { steps { bat 'dotnet build LibrarySystem/Server/Server.csproj -c Release --no-restore'; bat 'dotnet build LibrarySystem/Client/Client.csproj -c Release --no-restore'; bat 'dotnet build LibrarySystem/tests/PubSub.Tests/PubSub.Tests.csproj -c Release --no-restore' } }
+        stage('Build') { steps { bat 'dotnet build LibrarySystem/Server/Server.csproj -c Release --no-restore'; bat 'dotnet build LibrarySystem/Client/Client.csproj -c Release --no-restore'; bat 'dotnet build LibrarySystem/tests/PubSub.Tests/PubSub.Tests.csproj -c Release --no-restore'; bat 'dotnet publish LibrarySystem/Server/Server.csproj -c Release --no-restore -o LibrarySystem/Server/ci-publish' } }
         stage('Test') {
             steps {
                 bat 'dotnet test LibrarySystem/tests/PubSub.Tests/PubSub.Tests.csproj -c Release --no-build --logger "trx;LogFileName=unit-results.trx"'
@@ -13,7 +13,7 @@ pipeline {
                 powershell 'ci/run-tests.ps1'
             }
         }
-        stage('Package') { steps { bat 'docker build -t library-server:%BUILD_NUMBER% LibrarySystem/Server' } }
+        stage('Package') { steps { bat 'docker build --target prebuilt -t library-server:%BUILD_NUMBER% LibrarySystem/Server' } }
         stage('Deploy') {
             steps {
                 bat 'kubectl set image deployment/library-server server=library-server:%BUILD_NUMBER%'

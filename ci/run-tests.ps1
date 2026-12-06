@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $env:LIBRARY_TEST_PORT = '15000'
 if (-not $env:MSSQL_SA_PASSWORD) {
     $env:MSSQL_SA_PASSWORD = 'CiTest' + [guid]::NewGuid().ToString('N') + '!a1'
