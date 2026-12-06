@@ -1,5 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $env:LIBRARY_TEST_PORT = '15000'
+if (-not $env:MSSQL_SA_PASSWORD) {
+    $env:MSSQL_SA_PASSWORD = 'CiTest' + [guid]::NewGuid().ToString('N') + '!a1'
+}
 $env:PATH = "$(Join-Path (Get-Location) '.venv-ci\Scripts');$env:PATH"
 $project = "library-ci-$env:BUILD_NUMBER"
 $compose = @('compose', '-p', $project, '-f', 'compose.yaml', '-f', 'ci/compose.test.yaml')

@@ -10,9 +10,7 @@ pipeline {
                 bat 'dotnet test LibrarySystem/tests/PubSub.Tests/PubSub.Tests.csproj -c Release --no-build --logger "trx;LogFileName=unit-results.trx"'
                 bat 'python -m venv .venv-ci'
                 bat '.venv-ci\\Scripts\\python.exe -m pip install pytest'
-                withCredentials([string(credentialsId: 'library-test-sql-password', variable: 'MSSQL_SA_PASSWORD')]) {
-                    powershell 'ci/run-tests.ps1'
-                }
+                powershell 'ci/run-tests.ps1'
             }
         }
         stage('Package') { steps { bat 'docker build -t library-server:%BUILD_NUMBER% LibrarySystem/Server' } }

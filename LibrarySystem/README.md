@@ -41,7 +41,7 @@ Continuous Integration автоматически собирает и прове
 
 Нужны Docker Desktop с Kubernetes, Git, .NET 9 SDK, Python с pytest, kubectl и Java, совместимая с версией Jenkins. Из корня проекта запустите контроллер командой `docker compose -f ci/jenkins-compose.yaml up -d`. Откройте `http://localhost:8080` и завершите первоначальную настройку Jenkins.
 
-Подключите Windows-агент с меткой `windows` через WebSocket. Установите нужные инструменты в окружении агента и проверьте его доступ к Docker и Kubernetes. Создайте Secret text с идентификатором `library-test-sql-password` и сложным паролем SQL Server. Создайте Pipeline job с `Pipeline script from SCM`, укажите URL и ветку Git-репозитория и путь `Jenkinsfile`. Для закрытого репозитория настройте учётные данные Jenkins.
+Подключите Windows-агент с меткой `windows` через WebSocket. Установите нужные инструменты в окружении агента и проверьте его доступ к Docker и Kubernetes. Пароль для временных тестовых баз создаётся автоматически на каждый запуск. Создайте Pipeline job с `Pipeline script from SCM`, укажите URL и ветку Git-репозитория и путь `Jenkinsfile`. Для закрытого репозитория настройте учётные данные Jenkins.
 
 Кластер должен содержать ресурсы приложения и исправный Deployment `library-server`. Убедитесь, что Kubernetes видит образы, созданные агентом Docker. Если среда образов кластера отдельная, настройте передачу образа в кластер до Deploy. Запустите Pipeline и проверьте последовательность этапов.
 
