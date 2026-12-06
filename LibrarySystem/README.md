@@ -41,7 +41,7 @@ Continuous Integration автоматически собирает и прове
 
 Нужны Docker Desktop с Kubernetes, Git, .NET 9 SDK, Python с pytest, kubectl и Java, совместимая с версией Jenkins. Из корня проекта запустите контроллер командой `docker compose -f ci/jenkins-compose.yaml up -d`. Откройте `http://localhost:8080` и завершите первоначальную настройку Jenkins.
 
-Подключите Windows-агент с меткой `windows` через WebSocket. Установите нужные инструменты в окружении агента и проверьте его доступ к Docker и Kubernetes. Пароль для временных тестовых баз создаётся автоматически на каждый запуск. Создайте Pipeline job с `Pipeline script from SCM`, укажите URL и ветку Git-репозитория и путь `Jenkinsfile`. Для закрытого репозитория настройте учётные данные Jenkins.
+Подключите Windows-агент с меткой `windows` через WebSocket. Установите нужные инструменты в окружении агента и проверьте его доступ к Docker и Kubernetes. В текущей настройке агент запущен как процесс пользователя; после перезагрузки Windows его нужно запустить повторно. Пароль для временных тестовых баз создаётся автоматически на каждый запуск. Создайте Pipeline job с `Pipeline script from SCM`, укажите URL и ветку Git-репозитория и путь `Jenkinsfile`. Для закрытого репозитория настройте учётные данные Jenkins.
 
 Кластер должен содержать ресурсы приложения и исправный Deployment `library-server`. Убедитесь, что Kubernetes видит образы, созданные агентом Docker. Если среда образов кластера отдельная, настройте передачу образа в кластер до Deploy. Запустите Pipeline и проверьте последовательность этапов.
 
@@ -69,7 +69,7 @@ kubectl port-forward service/library-server 5000:5000
 
 Этап Test запускает xUnit, pytest и `load_lab8.py`. В Jenkins сохраняются TRX, JUnit XML и журналы тестового стенда. Для ручного запуска из корня проекта создайте окружение командами `python -m venv .venv-ci` и `.venv-ci\Scripts\python.exe -m pip install pytest`. Выполните `dotnet publish LibrarySystem/Server/Server.csproj -c Release -o LibrarySystem/Server/ci-publish`, задайте `BUILD_NUMBER`, затем выполните `powershell -File ci/run-tests.ps1`.
 
-При отдельной проверке прошли 18 xUnit-тестов и 17 интеграционных тестов. Нагрузочная проверка завершилась без ошибок поиска, с одной успешной выдачей из десяти. Для сетевых тестов использовался ранее созданный образ `library-server:lab8`.
+В сборке Jenkins № 7 успешно прошли 18 xUnit-тестов и 17 интеграционных тестов, выполнена нагрузочная проверка, создан образ `library-server:7`. Kubernetes успешно обновил Deployment `library-server`: доступны все 3 реплики.
 
 ## Ответы на вопросы
 
