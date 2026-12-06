@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: library-server
+  template:
+    metadata:
+      labels:
+        app: library-server
+    spec:
+      containers:
+        - name: server
+          image: library-server:lab8
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: library-config
+            - secretRef:
+                name: library-secrets
+          readinessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 2
+            periodSeconds: 5

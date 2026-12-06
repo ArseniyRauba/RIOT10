@@ -1,0 +1,204 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: node1
+spec:
+  selector:
+    app: node1
+  ports:
+    - port: 5101
+      targetPort: 5101
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node1
+  template:
+    metadata:
+      labels:
+        app: node1
+    spec:
+      containers:
+        - name: node
+          image: library-server:lab8
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: library-config
+          args: ["--node", "1"]
+          ports:
+            - containerPort: 5101
+          readinessProbe:
+            tcpSocket:
+              port: 5101
+            initialDelaySeconds: 2
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node2
+spec:
+  selector:
+    app: node2
+  ports:
+    - port: 5102
+      targetPort: 5102
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node2
+  template:
+    metadata:
+      labels:
+        app: node2
+    spec:
+      containers:
+        - name: node
+          image: library-server:lab8
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: library-config
+          args: ["--node", "2"]
+          ports:
+            - containerPort: 5102
+          readinessProbe:
+            tcpSocket:
+              port: 5102
+            initialDelaySeconds: 2
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node3
+spec:
+  selector:
+    app: node3
+  ports:
+    - port: 5103
+      targetPort: 5103
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node3
+  template:
+    metadata:
+      labels:
+        app: node3
+    spec:
+      containers:
+        - name: node
+          image: library-server:lab8
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: library-config
+          args: ["--node", "3"]
+          ports:
+            - containerPort: 5103
+          readinessProbe:
+            tcpSocket:
+              port: 5103
+            initialDelaySeconds: 2
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node4
+spec:
+  selector:
+    app: node4
+  ports:
+    - port: 5104
+      targetPort: 5104
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node4
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node4
+  template:
+    metadata:
+      labels:
+        app: node4
+    spec:
+      containers:
+        - name: node
+          image: library-server:lab8
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: library-config
+          args: ["--node", "4"]
+          ports:
+            - containerPort: 5104
+          readinessProbe:
+            tcpSocket:
+              port: 5104
+            initialDelaySeconds: 2
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: node5
+spec:
+  selector:
+    app: node5
+  ports:
+    - port: 5105
+      targetPort: 5105
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node5
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node5
+  template:
+    metadata:
+      labels:
+        app: node5
+    spec:
+      containers:
+        - name: node
+          image: library-server:lab8
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: library-config
+          args: ["--node", "5"]
+          ports:
+            - containerPort: 5105
+          readinessProbe:
+            tcpSocket:
+              port: 5105
+            initialDelaySeconds: 2
+            periodSeconds: 5

@@ -1,0 +1,72 @@
+x-node-env: &node-env
+  LIBRARY_NODE_1_HOST: node1
+  LIBRARY_NODE_2_HOST: node2
+  LIBRARY_NODE_3_HOST: node3
+  LIBRARY_NODE_4_HOST: node4
+  LIBRARY_NODE_5_HOST: node5
+x-node: &node
+  image: library-server:lab8
+  build: ./LibrarySystem/Server
+  environment: *node-env
+  networks: [library]
+x-db: &db
+  image: mcr.microsoft.com/mssql/server:2022-latest
+  environment:
+    ACCEPT_EULA: "Y"
+    MSSQL_PID: Developer
+    MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+  healthcheck:
+    test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -Q 'SELECT 1' > /dev/null"]
+    interval: 10s
+    timeout: 5s
+    retries: 20
+    start_period: 30s
+  networks: [library]
+services:
+  mssql:
+    <<: *db
+    volumes: ["mssql_data:/var/opt/mssql"]
+  mssql-replica:
+    <<: *db
+    volumes: ["mssql_replica_data:/var/opt/mssql"]
+  init-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    entrypoint: ["/bin/sh", "/scripts/init-db.sh"]
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    volumes:
+      - ./LibrarySystem/db.sql:/scripts/db.sql:ro
+      - ./LibrarySystem/init-db.sh:/scripts/init-db.sh:ro
+    depends_on:
+      mssql: {condition: service_healthy}
+      mssql-replica: {condition: service_healthy}
+    networks: [library]
+  server:
+    <<: *node
+    ports: ["127.0.0.1:5000:5000"]
+    environment:
+      <<: *node-env
+      LIBRARY_PRIMARY_DB_CONNECTION: "Server=mssql,1433;Database=LibrarySystem;User Id=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=False;TrustServerCertificate=True;Connect Timeout=3;"
+      LIBRARY_REPLICA_DB_CONNECTION: "Server=mssql-replica,1433;Database=LibrarySystem;User Id=sa;Password=${MSSQL_SA_PASSWORD};Encrypt=False;TrustServerCertificate=True;Connect Timeout=3;"
+    depends_on:
+      init-db: {condition: service_completed_successfully}
+  node1:
+    <<: *node
+    command: ["--node", "1"]
+  node2:
+    <<: *node
+    command: ["--node", "2"]
+  node3:
+    <<: *node
+    command: ["--node", "3"]
+  node4:
+    <<: *node
+    command: ["--node", "4"]
+  node5:
+    <<: *node
+    command: ["--node", "5"]
+networks:
+  library:
+volumes:
+  mssql_data:
+  mssql_replica_data:

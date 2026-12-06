@@ -1,0 +1,7 @@
+services:
+  mssql:
+    ports:
+      - "127.0.0.1:1433:1433"
+  mssql-replica:
+    ports:
+      - "127.0.0.1:1434:1433"

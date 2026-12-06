@@ -1,0 +1,15 @@
+services:
+  server:
+    image: library-server:ci-test
+    ports: !override
+      - "127.0.0.1:15000:5000"
+  node1:
+    image: library-server:ci-test
+  node2:
+    image: library-server:ci-test
+  node3:
+    image: library-server:ci-test
+  node4:
+    image: library-server:ci-test
+  node5:
+    image: library-server:ci-test
