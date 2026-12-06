@@ -67,7 +67,9 @@ kubectl port-forward service/library-server 5000:5000
 
 ## Интеграционные тесты
 
-Этап Test запускает xUnit, pytest и `load_lab8.py`. В Jenkins сохраняются TRX, JUnit XML и журналы тестового стенда. Для ручного запуска из корня проекта задайте `MSSQL_SA_PASSWORD` и `BUILD_NUMBER`, затем выполните `powershell -File ci/run-tests.ps1`.
+Этап Test запускает xUnit, pytest и `load_lab8.py`. В Jenkins сохраняются TRX, JUnit XML и журналы тестового стенда. Для ручного запуска из корня проекта создайте окружение командами `python -m venv .venv-ci` и `.venv-ci\Scripts\python.exe -m pip install pytest`, задайте `MSSQL_SA_PASSWORD` и `BUILD_NUMBER`, затем выполните `powershell -File ci/run-tests.ps1`.
+
+При отдельной проверке прошли 18 xUnit-тестов и 17 интеграционных тестов. Нагрузочная проверка завершилась без ошибок поиска, с одной успешной выдачей из десяти. Для сетевых тестов использовался ранее созданный образ `library-server:lab8`.
 
 ## Ответы на вопросы
 
