@@ -2,7 +2,7 @@ pipeline {
     agent { label 'windows' }
     options { skipDefaultCheckout(); disableConcurrentBuilds(); timestamps() }
     stages {
-        stage('Checkout') { steps { checkout scm; bat 'git rev-parse HEAD' } }
+        stage('Checkout') { steps { checkout scm } }
         stage('Restore') { steps { bat 'dotnet restore LibrarySystem/Server/Server.csproj'; bat 'dotnet restore LibrarySystem/Client/Client.csproj'; bat 'dotnet restore LibrarySystem/tests/PubSub.Tests/PubSub.Tests.csproj' } }
         stage('Build') { steps { bat 'dotnet build LibrarySystem/Server/Server.csproj -c Release --no-restore'; bat 'dotnet build LibrarySystem/Client/Client.csproj -c Release --no-restore'; bat 'dotnet build LibrarySystem/tests/PubSub.Tests/PubSub.Tests.csproj -c Release --no-restore' } }
         stage('Test') {
