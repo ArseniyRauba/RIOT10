@@ -227,7 +227,7 @@ namespace DistributedSystem.Server
             return JsonSerializer.Serialize(new
             {
                 success = true,
-                message = $"Найдено книг: {result.Count}",
+                message = $"Найдено книг: {result.Count} - проверка",
                 data = result
             }, JsonOptions);
         }
