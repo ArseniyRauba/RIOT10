@@ -9,7 +9,7 @@ import os
 class LibraryTestClient:
     """Клиент для отправки запросов на C# сервер по протоколу TCP + JSON"""
     
-    def __init__(self, host='127.0.0.1', port=None):
+    def __init__(self, host='127.0.0.5', port=None):
         self.host = host
         self.port = port if port is not None else int(os.environ.get('LIBRARY_TEST_PORT', '5000'))
 
